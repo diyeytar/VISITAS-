@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visitas de Negocios de Copacabana</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <!-- Pantalla Inicio -->
+  <section id="screen-start" class="screen active">
+    <div class="card center">
+      <h1>Visitas de Negocios de Copacabana</h1>
+      <p class="subtitle">Explora y contacta negocios locales fácilmente.</p>
+      <input type="text" id="client-name" placeholder="Nombre de la reservación">
+      <div class="row gap">
+        <select id="client-ext">
+          <option value="591">+591 Bolivia</option>
+          <option value="51">+51 Perú</option>
+          <option value="56">+56 Chile</option>
+        </select>
+        <input type="text" id="client-phone" placeholder="Número de celular">
+      </div>
+      <input type="datetime-local" id="client-datetime">
+      <button id="btn-start" class="btn primary">Comenzar</button>
+      <button id="btn-add-business" class="btn ghost" style="display:none">Añadir negocio</button>
+    </div>
+  </section>
+
+  <!-- Pantalla Búsqueda -->
+  <section id="screen-search" class="screen">
+    <div class="card">
+      <div class="row space">
+        <select id="filter-type">
+          <option value="">Todos los tipos</option>
+          <option>Restaurante</option>
+          <option>Panadería</option>
+          <option>Hotel</option>
+          <option>Ropa</option>
+          <option>Artesanía</option>
+          <option>Pasteleria</option>
+          <option>Otro</option>
+        </select>
+        <input type="text" id="filter-name" placeholder="Buscar por nombre">
+        <button id="btn-open-add" class="btn small">Añadir tu negocio</button>
+      </div>
+    </div>
+    <div id="biz-cards" class="grid-cards"></div>
+    <button class="btn ghost" data-target="screen-start">Volver al inicio</button>
+  </section>
+
+  <!-- Pantalla Crear Negocio -->
+  <section id="screen-create" class="screen">
+    <div class="card">
+      <h2>Añade tu negocio</h2>
+      <select id="biz-type">
+        <option value="">-- Seleccionar tipo --</option>
+        <option>Restaurante</option>
+        <option>Panadería</option>
+        <option>Hotel</option>
+        <option>Ropa</option>
+        <option>Artesanía</option>
+        <option>Pasteleria</option>
+        <option>Otro</option>
+      </select>
+      <input type="text" id="biz-name" placeholder="Nombre del negocio">
+      <div class="row gap">
+        <input type="text" id="biz-wa" placeholder="WhatsApp sin +">
+        <input type="text" id="biz-wa-ext" value="591" placeholder="Extensión">
+      </div>
+      <input type="text" id="biz-map" placeholder="Ubicación Google Maps">
+      <input type="file" id="biz-bg-file" accept="image/*">
+      <hr>
+      <h3>Agregar Productos</h3>
+      <input type="file" id="prod-img" accept="image/*">
+      <input type="text" id="prod-name" placeholder="Nombre del producto">
+      <input type="number" id="prod-price" placeholder="Precio (Bs)" step="0.01">
+      <div class="row gap">
+        <button id="btn-add-prod" class="btn">Añadir producto</button>
+        <button id="btn-clear-prods" class="btn ghost">Limpiar lista</button>
+      </div>
+      <div id="prod-list-temp" class="grid-3"></div>
+      <div class="row top">
+        <button id="btn-save-biz" class="btn primary">Guardar negocio</button>
+        <button class="btn ghost" data-target="screen-search">Cancelar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pantalla Productos/Pedido -->
+  <section id="screen-products" class="screen">
+    <div id="biz-header" class="card header-card">
+      <div class="biz-bg" id="biz-bg"></div>
+      <h2 id="biz-title" class="gothic"></h2>
+      <p id="biz-type" class="muted"></p>
+      <p id="biz-map-text" class="muted small"></p>
+    </div>
+    <div class="card">
+      <div id="products-list" class="grid-3"></div>
+    </div>
+    <div class="cart card">
+      <h3>Pedido</h3>
+      <ul id="cart-items"></ul>
+      <div class="row space">
+        <strong>Total: <span id="cart-total">0 Bs</span></strong>
+        <div>
+          <button id="btn-clear-cart" class="btn ghost">Limpiar</button>
+          <button id="btn-chat-owner" class="btn primary">Conversar con el dueño</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn ghost" data-target="screen-search">Volver</button>
+  </section>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
